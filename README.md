@@ -4,9 +4,9 @@
 
 O MemCleaner é um aplicativo leve para Windows que acompanha o uso da memória RAM e ajuda a solicitar a liberação de memória de processos sem encerrá-los.
 
-### Download
+### Downloads
 
-Baixe o único executável do projeto na seção **Releases**. Ele é autocontido, não precisa de Python instalado nem de comandos para iniciar.
+Na seção **Releases**, baixe **MemCleaner.exe** para executar o aplicativo sem instalar Python ou usar comandos. A seção também inclui os arquivos-fonte nos formatos ZIP e TAR.GZ.
 
 ### Funcionamento
 
@@ -29,9 +29,9 @@ Execute os testes com `python -m unittest`.
 
 MemCleaner is a lightweight Windows app that monitors RAM usage and requests memory reduction for processes without terminating them.
 
-### Download
+### Downloads
 
-Download the project's only executable from **Releases**. It is self-contained and does not require Python or command-line steps to run.
+From **Releases**, download **MemCleaner.exe** to run the app without installing Python or using command-line steps. The release page also provides the source code as ZIP and TAR.GZ archives.
 
 ### How it works
 
