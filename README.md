@@ -1,23 +1,51 @@
 # MemCleaner
 
-Aplicativo desktop para Windows que acompanha o uso de memória física e mostra os processos que mais utilizam memória de trabalho.
+## Português
 
-## Executar
+O MemCleaner é um aplicativo leve para Windows que acompanha o uso da memória RAM e ajuda a solicitar a liberação de memória de processos sem encerrá-los.
 
-Baixe ou copie `dist\MemCleaner.exe` para uma pasta no Windows e abra com duplo clique. O aplicativo compilado inclui o necessário para executar e não exige instalar Python nem usar comandos.
+### Download
 
-Na aba **Visão geral**, escolha o modo manual ou automático e use a caixa para ocultar processos do Windows. O modo automático consulta a lista atual e solicita a redução da memória de até cinco processos não-Windows de maior uso, sem exigir seleção manual. Faz uma passada ao ser ativado e, depois, age acima do limite de alerta, aguardando pelo menos um minuto entre as tentativas. **Otimizar agora** solicita uma passada imediata. No modo manual, selecione processos e use **Reduzir memória selecionada**.
+Baixe o único executável do projeto na seção **Releases**. Ele é autocontido, não precisa de Python instalado nem de comandos para iniciar.
 
-Processos do sistema são protegidos mesmo quando a opção de ocultá-los está desativada. O aplicativo não encerra processos nem altera configurações do sistema. Reduzir o conjunto de trabalho pode fazer um aplicativo selecionado recarregar dados e ficar temporariamente mais lento; o Windows já gerencia a memória automaticamente, e a operação não garante aumento de memória disponível.
+### Funcionamento
 
-O logo fornecido aparece no cabeçalho, na barra de título e como ícone do executável.
+- Mostra o uso total e disponível de RAM e lista processos pelo conjunto de trabalho (*working set*).
+- No modo manual, permite escolher processos e solicitar ao Windows a redução do conjunto de trabalho.
+- No modo automático, seleciona até cinco processos não pertencentes ao Windows, com uso de pelo menos 64 MB; executa uma passada ao ativar e, depois, age quando o uso de memória atinge o limite configurado, respeitando o intervalo de segurança.
+- Exibe o progresso gradualmente para manter a interface responsiva.
+- Protege processos do Windows e nunca encerra aplicativos.
+- Oferece temas claro, escuro e padrão do sistema, além de idiomas inglês e português.
 
-Nas **Configurações**, selecione tema claro, escuro ou **padrão do sistema**, além do idioma inglês ou português (padrões: sistema e inglês). A aparência e o idioma têm prévia imediata; use **Salvar configurações** para persistir as alterações. As preferências ficam em `%APPDATA%\MemCleaner\settings.json`.
+A redução do conjunto de trabalho não garante que a memória disponível aumente. O Windows já gerencia a memória automaticamente; um aplicativo otimizado pode ficar temporariamente mais lento ao acessar dados novamente.
 
-## Recompilar
+### Desenvolvimento
 
-Para recriar o executável a partir do código-fonte, instale Python 3 e PyInstaller e execute `build.bat`. O arquivo será gerado em `dist\MemCleaner.exe`. `start.bat` abre esse executável.
+Para compilar no Windows, instale Python 3 e PyInstaller e execute `build.bat`. O arquivo será criado em `dist\MemCleaner.exe`. `start.bat` inicia esse executável.
 
-## Testes
+Execute os testes com `python -m unittest`.
 
-Execute `python -m unittest` neste diretório (requer Python 3).
+## English
+
+MemCleaner is a lightweight Windows app that monitors RAM usage and requests memory reduction for processes without terminating them.
+
+### Download
+
+Download the project's only executable from **Releases**. It is self-contained and does not require Python or command-line steps to run.
+
+### How it works
+
+- Shows total and available RAM and lists processes by working set.
+- Manual mode lets you choose processes and ask Windows to reduce their working sets.
+- Automatic mode selects up to five non-Windows processes using at least 64 MB; it runs once when enabled, then acts when memory usage reaches the configured threshold, respecting a safety cooldown.
+- Shows gradual progress to keep the interface responsive.
+- Protects Windows processes and never terminates applications.
+- Provides light, dark, and system themes, plus English and Portuguese languages.
+
+Reducing a process working set does not guarantee that available memory will increase. Windows already manages memory automatically, and an optimized app may temporarily slow down when it needs to access data again.
+
+### Development
+
+To build on Windows, install Python 3 and PyInstaller, then run `build.bat`. The executable is created at `dist\MemCleaner.exe`. `start.bat` launches it.
+
+Run the tests with `python -m unittest`.
