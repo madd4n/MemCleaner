@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+build/
+dist/
+MemCleaner.spec
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
